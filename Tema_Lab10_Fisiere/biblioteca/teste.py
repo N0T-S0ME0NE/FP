@@ -1,4 +1,7 @@
+import contextlib
+import io
 import os
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -621,6 +624,10 @@ class TestBiblioteca(unittest.TestCase):
 
 def run_all_tests():
     suite=unittest.defaultTestLoader.loadTestsFromTestCase(TestBiblioteca)
-    result=unittest.TextTestRunner(verbosity=2).run(suite)
+    output=io.StringIO()
+    with contextlib.redirect_stdout(output):
+        result=unittest.TextTestRunner(stream=output,verbosity=2).run(suite)
     if not result.wasSuccessful():
+        sys.stderr.write(output.getvalue())
         raise SystemExit(1)
+    print("Toate testele au trecut cu succes!")
