@@ -160,8 +160,7 @@ class Controller:
         rental=self._rental_repo.find_active_by_book(book_id)
         if rental is None:
             raise ControllerError("Cartea cu ID-ul "+str(book_id)+" nu este închiriată")
-        self._rental_repo.mark_returned(rental)
-        return rental
+        return self._rental_repo.mark_returned(book_id)
 
     def get_active_rentals(self):
         return self._rental_repo.get_active()

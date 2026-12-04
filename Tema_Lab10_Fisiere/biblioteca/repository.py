@@ -6,14 +6,10 @@ class Repository:
         self._items=[]
         self._label=label
 
-    def _save(self):
-        pass
-
     def add(self,item):
         if self.find_by_id(item.get_id()) is not None:
             raise RepositoryError("Există deja "+self._label+" cu ID-ul "+str(item.get_id()))
         self._items.append(item)
-        self._save()
 
     def find_by_id(self,item_id):
         for item in self._items:
@@ -30,13 +26,11 @@ class Repository:
     def remove(self,item_id):
         item=self.get(item_id)
         self._items.remove(item)
-        self._save()
         return item
 
     def update(self,new_item):
         old_item=self.get(new_item.get_id())
         self._items[self._items.index(old_item)]=new_item
-        self._save()
 
     def get_all(self):
         return self._items[:]
@@ -92,21 +86,10 @@ class RentalRepository:
         self._rented_book_ids=set()
         self._client_ids_with_rentals=set()
 
-    def _save(self):
-        pass
-
-    def _register(self,rental):
+    def add(self,rental):
         self._rentals.append(rental)
         self._rented_book_ids.add(rental.get_book_id())
         self._client_ids_with_rentals.add(rental.get_client_id())
-
-    def add(self,rental):
-        self._register(rental)
-        self._save()
-
-    def mark_returned(self,rental):
-        rental.mark_returned()
-        self._save()
 
     def has_rented_book(self,book_id):
         return book_id in self._rented_book_ids
@@ -126,6 +109,12 @@ class RentalRepository:
             if not rental.is_returned():
                 result.append(rental)
         return result
+
+    def mark_returned(self,book_id):
+        rental=self.find_active_by_book(book_id)
+        if rental is not None:
+            rental.mark_returned()
+        return rental
 
     def get_active_by_client(self,client_id):
         result=[]
@@ -158,7 +147,6 @@ class RentalRepository:
                 kept.append(rental)
         self._rentals=kept
         self._rented_book_ids.discard(book_id)
-        self._save()
 
     def remove_by_client(self,client_id):
         kept=[]
@@ -167,4 +155,3 @@ class RentalRepository:
                 kept.append(rental)
         self._rentals=kept
         self._client_ids_with_rentals.discard(client_id)
-        self._save()
