@@ -7,7 +7,6 @@ def identity(value):
     return value
 
 def default_cmp(first,second):
-    # negativ daca first<second, 0 daca sunt egale, pozitiv altfel
     if first<second:
         return -1
     if first>second:
@@ -21,7 +20,6 @@ def compare(first,second,key,cmp,reverse):
     return result
 
 def quick_sort(items,key,cmp,reverse):
-    # Quick Sort recursiv; O(n log n) in medie, O(n^2) in cazul cel mai nefavorabil
     if len(items)<=1:
         return items[:]
     pivot=items[len(items)//2]
@@ -39,7 +37,6 @@ def quick_sort(items,key,cmp,reverse):
     return quick_sort(before,key,cmp,reverse)+equal+quick_sort(after,key,cmp,reverse)
 
 def gnome_sort(items,key,cmp,reverse):
-    # Gnome Sort; O(n^2) in medie si in cazul cel mai nefavorabil, O(n) daca lista e deja sortata
     result=items[:]
     position=0
     while position<len(result):
@@ -51,7 +48,6 @@ def gnome_sort(items,key,cmp,reverse):
     return result
 
 def sort(items,key=None,reverse=False,cmp=None,method=QUICK_SORT):
-    # Functie generica de sortare, pe modelul lui sorted; nu modifica lista primita
     if key is None:
         key=identity
     if cmp is None:
